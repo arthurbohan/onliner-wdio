@@ -1,5 +1,5 @@
 {
-  "name": "onliner-maxibit",
+  "name": "onliner-wdio",
   "type": "module",
   "devDependencies": {
     "@wdio/cli": "^9.20.0",
