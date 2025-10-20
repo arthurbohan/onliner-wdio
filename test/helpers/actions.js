@@ -1,7 +1,16 @@
 const DEFAULT_TIMEOUT = 10000
 
+async function waitForVisibilityOfElement(element, timeout = DEFAULT_TIMEOUT) {
+    try {
+        await element.waitForDisplayed({ timeout: timeout })
+    } catch (error) {
+        throw new Error(`Element does not visible: ${error}`)
+    }
+}
+
 async function clickElementByElement(element, timeout = DEFAULT_TIMEOUT) {
     try {
+        // await element.waitForDisplayed({ timeout: timeout })
         await element.waitForClickable({ timeout: timeout })
         await element.click()
     } catch (error) {
@@ -18,16 +27,27 @@ async function setValueByElementAndValue(element, value, timeout = DEFAULT_TIMEO
     }
 }
 
-async function waitForVisibilityOfElement(element, timeout = DEFAULT_TIMEOUT) {
+async function waitForAbsenceOfElement(element, timeout = DEFAULT_TIMEOUT) {
     try {
-        await element.waitForDisplayed({ timeout: timeout })
+        await element.waitForDisplayed({ timeout: timeout, reverse: true })
     } catch (error) {
-        throw new Error(`Element does not visible:${error}`)
+        throw new Error(`Element is visible:${error}`)
+    }
+}
+
+async function switchToFrame(frame, timeout = DEFAULT_TIMEOUT) {
+    try {
+        await frame.waitForDisplayed({ timeout: timeout })
+        await browser.switchFrame(frame)
+    } catch (err) {
+        throw new Error(`Could not switch to frame (${frame}): ${err}`)
     }
 }
 
 export {
     clickElementByElement,
+    waitForVisibilityOfElement,
     setValueByElementAndValue,
-    waitForVisibilityOfElement
+    waitForAbsenceOfElement,
+    switchToFrame
 }
