@@ -10,7 +10,7 @@ async function waitForVisibilityOfElement(element, timeout = DEFAULT_TIMEOUT) {
 
 async function clickElementByElement(element, timeout = DEFAULT_TIMEOUT) {
     try {
-        // await element.waitForDisplayed({ timeout: timeout })
+        await element.waitForDisplayed({ timeout: timeout })
         await element.waitForClickable({ timeout: timeout })
         await element.click()
     } catch (error) {
@@ -44,10 +44,23 @@ async function switchToFrame(frame, timeout = DEFAULT_TIMEOUT) {
     }
 }
 
+async function checkTextOfElementByTextAndElement(element, text, timeout = DEFAULT_TIMEOUT) {
+    try {
+        await element.waitForDisplayed({ timeout: timeout })
+        const elementText = (await element.getText()).trim()
+        if (!elementText.includes(text)) {
+            throw new Error(`Text mismatch. Expected to include "${text}", actual: "${elementText}"`)
+        }
+    } catch (error) {
+        throw new Error(`Could not verify text of element: ${error}`)
+    }
+}
+
 export {
     clickElementByElement,
     waitForVisibilityOfElement,
     setValueByElementAndValue,
     waitForAbsenceOfElement,
-    switchToFrame
+    switchToFrame,
+    checkTextOfElementByTextAndElement
 }

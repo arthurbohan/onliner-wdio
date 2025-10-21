@@ -19,26 +19,28 @@ When('I select first item from search result', async () => {
     await mainPage.searchModal.clickItemByTextInIframe()
 })
 
-When('I click Buy', async () => {
+When('I verify item page and click buy button', async () => {
+    await itemPage.checkPageUrlAndTitle(urls.itemPageUrl, 'iPhone')
     await itemPage.clickToBuyButton()
 })
 
-Then('the cart modal should contain {string}', async (text) => {
-    await itemPage.cartModal.checkVisibilityOfItemByText(text)
+Then('the cart modal should appear', async () => {
+    await itemPage.cartModal.checkVisibilityOfModal()
 })
 
 When('I go to cart', async () => {
     await itemPage.cartModal.clickGoToCartButton()
 })
 
-Then('the cart should contain {string}', async (text) => {
-    await cartPage.checkVisibilityOfItemByText(text)
+Then('the cart should contain offer list', async () => {
+    await cartPage.checkPageUrlAndTitle(urls.cartPageUrl, 'Корзина заказов')
+    await cartPage.checkVisibilityOfOfferList()
 })
 
 When('I remove the item', async () => {
-    await cartPage.clickToRemoveItemButton('Remove item button')
+    await cartPage.navigateAndClickToRemoveItemButton()
 })
 
-Then('I should see a {string} button', async (text) => {
-    await cartPage.checkVisibilityOfLinkByText(text)
+Then('I should see the text about deletion', async () => {
+    await cartPage.checkTextOfItemDescription('Вы удалили')
 })
